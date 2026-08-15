@@ -28,6 +28,21 @@ DISPATCH -> EVALUATE -> REFINE -> LOOP
 
 The loop stops when the retrieved context is good enough, not when every possible file has been read.
 
+## Example Prompt
+
+```text
+Use iterative-retrieval to find the files related to PDF export before assigning implementation work.
+Start broad, refine the query after each pass, and report which files are actually relevant.
+```
+
+Expected agent behavior:
+
+1. Search broadly for likely names, paths, and symbols.
+2. Read only the strongest matches.
+3. Refine with newly discovered terms.
+4. Stop after enough evidence, usually within three loops.
+5. Pass a compact, sourced context packet to the next worker or implementation step.
+
 ## Install
 
 Place or symlink this directory into a supported skill directory, such as:
@@ -38,6 +53,18 @@ Place or symlink this directory into a supported skill directory, such as:
 ~/.codex/skills/iterative-retrieval
 ~/.config/opencode/skills/iterative-retrieval
 ```
+
+Or install from GitHub:
+
+```bash
+npx skills add Jorgut/iterative-retrieval-skill
+```
+
+## Boundaries
+
+- Do not use this to read an entire repository by default.
+- Do not send a subagent vague context like "look around"; send the refined file list and why each file matters.
+- If the first search already finds exact evidence, stop instead of looping mechanically.
 
 ## License
 
