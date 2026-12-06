@@ -14,8 +14,9 @@ All values below were read back from GitHub/local Git on 2026-12-06.
 
 | Item | Verified value |
 |---|---|
-| Local `HEAD` and remote branch `headRefOid` | `d37e2e0abdb81d66f8627d35ffb0f17d1d572e8d` (identical) |
+| Branch HEAD at verification time (2026-12-06, before this report was committed) | `d37e2e0abdb81d66f8627d35ffb0f17d1d572e8d`, local and remote identical |
 | PR #1 state | `OPEN`, `isDraft: true`, `mergeable: MERGEABLE`, base `main`, head `consolidation/iterative-retrieval-v1` |
+| Documentation commit | `af7d3648dcb46a0678bffcdfeb5bb397be6c0edf` landed this report and the bilingual docs via the GitHub Git Data API (the sandbox blocked local git lock cleanup); this report-update commit is the current branch HEAD |
 | `origin/main` | `ec1bf014b3478135237de839c5a70b64e33944e3` (unchanged) |
 | Merge commit | `b0b127728cee95e9887b84f942cd8d8b2d847bf9` |
 | Source commit 1 | `f2c0331fe4e6fd77ded55336334d4cf4192297fa` — jorgut <archintera@outlook.com>, 2026-07-24 |
