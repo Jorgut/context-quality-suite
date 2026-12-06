@@ -53,6 +53,10 @@ ln -s "$PWD/skills/eval-harness" ~/.config/opencode/skills/
 
 完整命令、输出、SHA 与证据文件见[最终验收报告](ACCEPTANCE_REPORT.md)。
 
+## 工程验收
+
+[工程验收补充文档](docs/ENGINEERING_ACCEPTANCE.md)记录独立迁移回归检查、已验证 CI 证据和剩余宿主测试及品牌发布门槛。完整 Git 克隆中运行 `python3 tests/test_migration.py`。尚未发布新版本或正式更名。
+
 ## 迁移
 
 `Jorgut/iterative-retrieval-skill` 是历史上游。其完整 Git 历史、作者信息、许可证和 README 已通过 subtree merge 保留在本仓库中。用户与维护者说明见 [MIGRATION.md](MIGRATION.md)。在人工验收完成前，原仓库**未删除、未归档**，本分支**未合并**。
