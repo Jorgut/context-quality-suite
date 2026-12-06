@@ -30,3 +30,8 @@ Confirm name availability separately (GitHub, PyPI, npm, domains and trademark r
 No telemetry or secret collection by default.
 
 中文摘要：保留三个 Skill 和原始许可证、提交历史。静态检查与真实宿主行为分开验收。品牌暂缓，正式发布需人工批准。
+## Iteration closeout (2026-12-07)
+Development track: 0.1.0-alpha.1 (proposed, not a tag or release; brand not cleared).
+GitHub Actions run #1 (https://github.com/Jorgut/context-quality-suite/actions/runs/47665921093), tested commit `e0d117f5887229173d1f8ab684126fcbc4ba7604`, job 146133732431, completed with success. Retrieved job logs show all five unittest methods passed: test_baseline_blobs, test_license, test_shell_syntax, test_skill_names, test_upstream_ancestry. Ran 5 tests in 0.006s, OK. This is static integrity only, not a host runtime or quality benchmark. The original WorkBuddy acceptance report remains unchanged.
+
+Release blockers: natural trigger and conflicting-install validation, Codex model access, Claude Code authentication, brand clearance and maintainer approval. OpenCode explicit runtime remains prior reported evidence. Keep draft PR, old repository, canonical install URLs and main unchanged. Do not claim a released version. Next technical iteration: context budget inventory and estimator, separately scoped.
