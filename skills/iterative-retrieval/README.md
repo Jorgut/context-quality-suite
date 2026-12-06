@@ -54,11 +54,13 @@ Place or symlink this directory into a supported skill directory, such as:
 ~/.config/opencode/skills/iterative-retrieval
 ```
 
-Or install from GitHub:
+Or install this skill independently from the consolidated repository:
 
 ```bash
-npx skills add Jorgut/iterative-retrieval-skill
+npx -y skills add Jorgut/context-quality-suite --skill iterative-retrieval
 ```
+
+The former standalone command (`npx skills add Jorgut/iterative-retrieval-skill`) remains available only while the historical upstream repository is still published. It has not been deleted or archived as part of this migration.
 
 ## Boundaries
 
