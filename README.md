@@ -53,6 +53,10 @@ Runtime skill execution (real non-interactive host sessions):
 
 Full commands, outputs, SHAs, and evidence files are in [ACCEPTANCE_REPORT.md](ACCEPTANCE_REPORT.md).
 
+## Engineering acceptance
+
+See [engineering acceptance](docs/ENGINEERING_ACCEPTANCE.md) for the independent migration regression checks, verified CI evidence and remaining runtime/brand release gates. Run `python3 tests/test_migration.py` in a full Git checkout. No new version or brand has been released.
+
 ## Migration
 
 `Jorgut/iterative-retrieval-skill` is the historical upstream. Its full Git history, authorship, license, and README are preserved in this repository via a subtree merge. See [MIGRATION.md](MIGRATION.md) for users and maintainers. The original repository is **not deleted or archived** and this branch is **not merged** until human acceptance is complete.
