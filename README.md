@@ -2,7 +2,9 @@
 
 Tools for maintaining high-quality AI context in coding sessions — compaction, retrieval, verification, and evaluation.
 
-Version: **1.0.0** (see [CHANGELOG.md](CHANGELOG.md) and [VERSIONING.md](VERSIONING.md)).
+Version: **1.0.0 (proposed, pending human acceptance)** — see [CHANGELOG.md](CHANGELOG.md), [VERSIONING.md](VERSIONING.md), and the [Final Acceptance Report](ACCEPTANCE_REPORT.md).
+
+中文说明见 [README.zh-CN.md](README.zh-CN.md)。
 
 ## Skills
 
@@ -35,19 +37,25 @@ ln -s "$PWD/skills/eval-harness" ~/.config/opencode/skills/
 
 For manual installation, each directory under `skills/` is self-contained and can be symlinked or copied into any supported host skill directory. `iterative-retrieval` has its own [README](skills/iterative-retrieval/README.md), [LICENSE](skills/iterative-retrieval/LICENSE), and unchanged `SKILL.md`; it remains independently installable and independently triggerable by its `name` frontmatter.
 
-## Compatibility
+## Compatibility evidence (2026-12-06)
 
-Verified with `skills` CLI on 2026-12-06 using a temporary HOME:
+With `skills` CLI 1.10.1 in an isolated HOME:
 
-- Codex: `~/.agents/skills/iterative-retrieval`
-- Claude Code: `~/.claude/skills/iterative-retrieval`
-- OpenCode: `~/.agents/skills/iterative-retrieval`
+- Standalone install of `iterative-retrieval`: PASS for Codex (`~/.agents/skills/`), Claude Code (`~/.claude/skills/`), and OpenCode (`~/.agents/skills/`).
+- Full install of all three skills: PASS for Codex and Claude Code; OpenCode file-level result PASS in the shared `.agents/skills` path (host-specific CLI output not verified).
+- Installed `SKILL.md` hashes matched repository hashes for all three skills.
 
-All installed copies retain the same `SKILL.md` SHA-256 (`e290830b...`) and valid frontmatter (`name: iterative-retrieval`).
+Runtime skill execution (real non-interactive host sessions):
+
+- **OpenCode 1.19.5 — PASS**: skill file loaded, then DISPATCH → EVALUATE → REFINE → LOOP executed over 2 cycles; positive trigger, negative trigger, retrieval loop, and no-relevant-candidates boundary tests all passed.
+- **Codex 0.164.0 — NOT VERIFIED**: the configured model `gpt-6.2-sol` and tested overrides `gpt-5-codex` / `gpt-5` are not in the account's accessible model catalog. Codex also warned that 33 additional skill descriptions exceeded the skills context budget.
+- **Claude Code 2.1.268 — NOT VERIFIED**: OAuth session expired and could not be refreshed.
+
+Full commands, outputs, SHAs, and evidence files are in [ACCEPTANCE_REPORT.md](ACCEPTANCE_REPORT.md).
 
 ## Migration
 
-`Jorgut/iterative-retrieval-skill` is the historical upstream. Its full Git history, authorship, license, and README are preserved in this repository via a subtree merge. See [MIGRATION.md](MIGRATION.md) for users and maintainers. The original repository is **not deleted or archived** and this branch is **not merged** until real tests and human acceptance are complete.
+`Jorgut/iterative-retrieval-skill` is the historical upstream. Its full Git history, authorship, license, and README are preserved in this repository via a subtree merge. See [MIGRATION.md](MIGRATION.md) for users and maintainers. The original repository is **not deleted or archived** and this branch is **not merged** until human acceptance is complete.
 
 ## License
 
